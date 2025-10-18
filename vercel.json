@@ -1,0 +1,23 @@
+{
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev",
+  "installCommand": "pnpm install",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "env": [
+    "VITE_APP_ID",
+    "VITE_APP_TITLE",
+    "VITE_APP_LOGO",
+    "VITE_OAUTH_PORTAL_URL",
+    "DATABASE_URL",
+    "JWT_SECRET",
+    "OAUTH_SERVER_URL",
+    "BUILT_IN_FORGE_API_KEY",
+    "BUILT_IN_FORGE_API_URL"
+  ],
+  "regions": ["iad1"],
+  "git": {
+    "deploymentEnabled": true
+  }
+}
+
