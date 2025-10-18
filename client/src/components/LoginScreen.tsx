@@ -103,11 +103,33 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
           </div>
         )}
 
+        {/* Prominent Demo Login Button */}
+        <button
+          onClick={() => {
+            setIsLoading(true);
+            setTimeout(() => {
+              window.location.href = '/';
+            }, 600);
+          }}
+          disabled={isLoading}
+          className="w-full py-4 rounded-xl font-bold text-lg text-white transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed mb-6 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+          style={{ backgroundColor: accentColor }}
+        >
+          {isLoading ? (
+            <>
+              <Loader className="w-5 h-5 animate-spin" />
+              Logging in...
+            </>
+          ) : (
+            'Continue to SocialHub'
+          )}
+        </button>
+
         {/* Provider Selection or Email Form */}
         {selectedProvider === null ? (
           <div className="space-y-4">
             <p className={`text-center text-sm font-semibold mb-6 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-              Choose how to sign in
+              Or choose a provider
             </p>
 
             {providers.map((provider) => {
