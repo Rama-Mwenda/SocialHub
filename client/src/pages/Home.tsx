@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Menu, MessageCircle, Plus, Bell, User, Settings, Sliders, LogOut, ChevronRight } from 'lucide-react';
+import { Menu, Plus, X } from 'lucide-react';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { useTheme } from '@/contexts/ThemeContext';
-import { trpc } from '@/lib/trpc';
 import { FeedCard } from '@/components/FeedCard';
 import { PlatformManager } from '@/components/PlatformManager';
 
-// Mock data for demonstration
+// Mock data for demonstration - 6 posts per platform
 const MOCK_FEEDS = {
   linkedin: [
     {
@@ -15,7 +14,7 @@ const MOCK_FEEDS = {
       authorTitle: 'Senior Product Manager at TechCorp',
       avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
       content: 'Excited to share that our team just launched a new feature that increased user engagement by 45%! The key was listening to customer feedback and iterating quickly. #ProductManagement #Innovation',
-      image: 'https://picsum.photos/seed/tech1/500/300',
+      image: 'https://picsum.photos/500/300?random=1',
       likes: 234,
       comments: 18,
       timestamp: '2h ago',
@@ -26,9 +25,54 @@ const MOCK_FEEDS = {
       authorTitle: 'CTO at StartupXYZ',
       avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus',
       content: 'Looking for talented engineers to join our team! We\'re building the future of AI-powered automation. Remote-first culture, competitive salary, and equity. DM me if interested! 🚀',
+      image: 'https://picsum.photos/500/300?random=2',
       likes: 567,
       comments: 89,
       timestamp: '5h ago',
+    },
+    {
+      id: 3,
+      author: 'Dr. Emily Rodriguez',
+      authorTitle: 'Data Scientist | AI Researcher',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emily',
+      content: 'Just published a new paper on transformer architectures! Check it out and let me know your thoughts. Always happy to discuss the latest in ML research.',
+      image: 'https://picsum.photos/500/300?random=3',
+      likes: 892,
+      comments: 124,
+      timestamp: '1d ago',
+    },
+    {
+      id: 4,
+      author: 'Alex Thompson',
+      authorTitle: 'UX Designer at DesignCo',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
+      content: 'Design is not just what it looks like. Design is how it works. Sharing some insights from our recent redesign project. #UXDesign #UserExperience',
+      image: 'https://picsum.photos/500/300?random=4',
+      likes: 445,
+      comments: 56,
+      timestamp: '2d ago',
+    },
+    {
+      id: 5,
+      author: 'Jennifer Lee',
+      authorTitle: 'Marketing Director | Growth Expert',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer',
+      content: 'Our latest marketing campaign achieved 3x ROI! Key takeaways: Know your audience, test everything, and iterate fast. Happy to share more details in the comments. #MarketingStrategy',
+      image: 'https://picsum.photos/500/300?random=5',
+      likes: 678,
+      comments: 92,
+      timestamp: '3d ago',
+    },
+    {
+      id: 6,
+      author: 'David Park',
+      authorTitle: 'Software Engineer | Open Source Contributor',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=David',
+      content: 'Just released v2.0 of our open source library! Huge thanks to all contributors. Check it out on GitHub and let me know what you think! 🎉 #OpenSource #JavaScript',
+      image: 'https://picsum.photos/500/300?random=6',
+      likes: 1203,
+      comments: 156,
+      timestamp: '4d ago',
     },
   ],
   youtube: [
@@ -36,10 +80,55 @@ const MOCK_FEEDS = {
       id: 1,
       title: 'Building a Startup in 2024: Lessons Learned',
       channel: 'Tech Entrepreneurship',
-      thumbnail: 'https://picsum.photos/seed/video1/500/300',
+      thumbnail: 'https://picsum.photos/500/300?random=7',
       views: '1.2M views',
       timestamp: '3 days ago',
       duration: '15:42'
+    },
+    {
+      id: 2,
+      title: 'The Future of AI and Machine Learning',
+      channel: 'TechVision',
+      thumbnail: 'https://picsum.photos/500/300?random=8',
+      views: '890K views',
+      timestamp: '1 week ago',
+      duration: '22:15'
+    },
+    {
+      id: 3,
+      title: 'Product Management Masterclass',
+      channel: 'PM School',
+      thumbnail: 'https://picsum.photos/500/300?random=9',
+      views: '456K views',
+      timestamp: '2 weeks ago',
+      duration: '18:30'
+    },
+    {
+      id: 4,
+      title: 'Web Development Tutorial 2024',
+      channel: 'Code Academy',
+      thumbnail: 'https://picsum.photos/500/300?random=10',
+      views: '2.1M views',
+      timestamp: '3 weeks ago',
+      duration: '45:20'
+    },
+    {
+      id: 5,
+      title: 'Design Principles Every Developer Should Know',
+      channel: 'Design & Dev',
+      thumbnail: 'https://picsum.photos/500/300?random=11',
+      views: '654K views',
+      timestamp: '1 month ago',
+      duration: '12:35'
+    },
+    {
+      id: 6,
+      title: 'Building Scalable Applications',
+      channel: 'System Design',
+      thumbnail: 'https://picsum.photos/500/300?random=12',
+      views: '1.8M views',
+      timestamp: '1 month ago',
+      duration: '38:50'
     },
   ],
   instagram: [
@@ -47,11 +136,61 @@ const MOCK_FEEDS = {
       id: 1,
       username: 'design.inspiration',
       avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=design',
-      image: 'https://picsum.photos/seed/insta1/500/500',
+      image: 'https://picsum.photos/500/500?random=13',
       likes: 2834,
       caption: 'Minimal workspace setup for maximum productivity ✨ #design #workspace',
       comments: 142,
       timestamp: '4h ago'
+    },
+    {
+      id: 2,
+      username: 'travel_diaries',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=travel',
+      image: 'https://picsum.photos/500/500?random=14',
+      likes: 5234,
+      caption: 'Golden hour in the mountains 🏔️ #travel #nature',
+      comments: 234,
+      timestamp: '8h ago'
+    },
+    {
+      id: 3,
+      username: 'foodie_adventures',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=foodie',
+      image: 'https://picsum.photos/500/500?random=15',
+      likes: 3421,
+      caption: 'Homemade pasta night 🍝 Recipe in bio!',
+      comments: 187,
+      timestamp: '12h ago'
+    },
+    {
+      id: 4,
+      username: 'fitness_life',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=fitness',
+      image: 'https://picsum.photos/500/500?random=16',
+      likes: 4521,
+      caption: 'Early morning workout hits different 💪 #fitness #motivation',
+      comments: 298,
+      timestamp: '1d ago'
+    },
+    {
+      id: 5,
+      username: 'art_gallery',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=art',
+      image: 'https://picsum.photos/500/500?random=17',
+      likes: 6789,
+      caption: 'New exhibition opening this weekend! 🎨 #art #contemporary',
+      comments: 456,
+      timestamp: '2d ago'
+    },
+    {
+      id: 6,
+      username: 'tech_reviews',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=tech',
+      image: 'https://picsum.photos/500/500?random=18',
+      likes: 3987,
+      caption: 'Latest gadget unboxing! Full review coming soon 📱 #tech #gadgets',
+      comments: 321,
+      timestamp: '3d ago'
     },
   ],
 };
@@ -122,15 +261,32 @@ export default function Home() {
   const [currentView, setCurrentView] = useState('home');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [platformManagerOpen, setPlatformManagerOpen] = useState(false);
+  const [showCreatePost, setShowCreatePost] = useState(false);
+  const [postContent, setPostContent] = useState('');
+  const [isPosting, setIsPosting] = useState(false);
   const [platforms, setPlatforms] = useState(ALL_PLATFORMS);
 
   const activePlatforms = platforms.filter(p => p.active);
   const activePlatform = platforms.find(p => p.id === currentPlatform);
 
   const handleTogglePlatform = (platformId: string) => {
-    setPlatforms(platforms.map(p =>
-      p.id === platformId ? { ...p, active: !p.active } : p
-    ));
+    setPlatforms(prevPlatforms =>
+      prevPlatforms.map(p =>
+        p.id === platformId ? { ...p, active: !p.active } : p
+      )
+    );
+  };
+
+  const handleCreatePost = async () => {
+    if (!postContent.trim()) return;
+    
+    setIsPosting(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    setPostContent('');
+    setShowCreatePost(false);
+    setIsPosting(false);
   };
 
   const renderContent = () => {
@@ -175,7 +331,7 @@ export default function Home() {
 
     // Home view - show feeds
     return (
-      <div className="space-y-4 p-4">
+      <div className="space-y-4 p-4 pb-20">
         {currentPlatform === 'linkedin' && MOCK_FEEDS.linkedin.map(post => (
           <FeedCard
             key={post.id}
@@ -191,25 +347,48 @@ export default function Home() {
           />
         ))}
         {currentPlatform === 'youtube' && (
-          <div className="text-center p-8">
-            <span className="text-6xl mb-4 block">📺</span>
-            <h3 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              YouTube
-            </h3>
-            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>
-              Feed coming soon...
-            </p>
+          <div className="space-y-4">
+            {MOCK_FEEDS.youtube.map(video => (
+              <div key={video.id} className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow`}>
+                <div className="relative">
+                  <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover" />
+                  <div className="absolute bottom-2 right-2 bg-black bg-opacity-80 text-white px-2 py-1 rounded text-xs font-semibold">
+                    {video.duration}
+                  </div>
+                </div>
+                <div className="p-4">
+                  <h3 className={`font-semibold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>{video.title}</h3>
+                  <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{video.channel}</p>
+                  <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'} mt-1`}>
+                    {video.views} • {video.timestamp}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         )}
         {currentPlatform === 'instagram' && (
-          <div className="text-center p-8">
-            <span className="text-6xl mb-4 block">📷</span>
-            <h3 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              Instagram
-            </h3>
-            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>
-              Feed coming soon...
-            </p>
+          <div className="space-y-4">
+            {MOCK_FEEDS.instagram.map(post => (
+              <div key={post.id} className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md overflow-hidden`}>
+                <div className="p-4 flex items-center gap-3">
+                  <img src={post.avatar} alt={post.username} className="w-10 h-10 rounded-full" />
+                  <span className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>{post.username}</span>
+                </div>
+                <img src={post.image} alt="Post" className="w-full" />
+                <div className="p-4">
+                  <div className="flex items-center gap-4 mb-3">
+                    <button className={isDark ? 'text-white' : 'text-gray-800'}>❤️ {post.likes}</button>
+                    <button className={isDark ? 'text-white' : 'text-gray-800'}>💬 {post.comments}</button>
+                    <button className={isDark ? 'text-white' : 'text-gray-800'}>📤</button>
+                  </div>
+                  <p className={`${isDark ? 'text-gray-300' : 'text-gray-800'}`}>
+                    <span className="font-semibold">{post.username}</span> {post.caption}
+                  </p>
+                  <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'} mt-2`}>{post.timestamp}</p>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -247,8 +426,9 @@ export default function Home() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950">
-      <div className={`w-full max-w-md h-[800px] ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-3xl shadow-2xl overflow-hidden flex flex-col`}>
+    <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950 p-4">
+      <div className={`w-full max-w-md h-[844px] ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-3xl shadow-2xl overflow-hidden flex flex-col relative`}>
+        
         {/* Header */}
         <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-b ${isDark ? 'border-gray-700' : 'border-gray-200'} p-4 flex items-center justify-between`}>
           <button onClick={() => setDrawerOpen(true)} className={`p-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-gray-100'}`}>
@@ -262,7 +442,7 @@ export default function Home() {
 
         {/* Platform Tabs */}
         {currentView === 'home' && activePlatforms.length > 0 && (
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-b ${isDark ? 'border-gray-700' : 'border-gray-200'} overflow-x-auto flex gap-2 p-2`}>
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-b ${isDark ? 'border-gray-700' : 'border-gray-200'} overflow-x-auto flex gap-2 p-2 hide-scrollbar`}>
             {activePlatforms.map(platform => (
               <button
                 key={platform.id}
@@ -281,7 +461,7 @@ export default function Home() {
         )}
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto scrollbar-hide">
           {renderContent()}
         </div>
 
@@ -289,7 +469,7 @@ export default function Home() {
         <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-t ${isDark ? 'border-gray-700' : 'border-gray-200'} p-4 flex gap-4`}>
           <button
             onClick={() => setCurrentView('home')}
-            className={`flex-1 py-2 rounded-lg transition-colors ${
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm ${
               currentView === 'home'
                 ? 'text-white'
                 : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
@@ -300,7 +480,7 @@ export default function Home() {
           </button>
           <button
             onClick={() => setCurrentView('profile')}
-            className={`flex-1 py-2 rounded-lg transition-colors ${
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm ${
               currentView === 'profile'
                 ? 'text-white'
                 : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
@@ -311,7 +491,7 @@ export default function Home() {
           </button>
           <button
             onClick={() => setCurrentView('settings')}
-            className={`flex-1 py-2 rounded-lg transition-colors ${
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm ${
               currentView === 'settings'
                 ? 'text-white'
                 : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
@@ -322,22 +502,113 @@ export default function Home() {
           </button>
           <button
             onClick={logout}
-            className={`flex-1 py-2 rounded-lg transition-colors text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20`}
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20`}
           >
             🚪
           </button>
         </div>
-      </div>
 
-      {/* Platform Manager Modal */}
-      <PlatformManager
-        isOpen={platformManagerOpen}
-        onClose={() => setPlatformManagerOpen(false)}
-        platforms={platforms}
-        onTogglePlatform={handleTogglePlatform}
-        isDark={isDark}
-        accentColor={accentColor}
-      />
+        {/* Floating Action Button */}
+        {currentView === 'home' && (
+          <button
+            onClick={() => setShowCreatePost(true)}
+            className="absolute bottom-24 right-4 w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-110 active:scale-95 flex items-center justify-center text-white text-2xl z-30"
+            style={{ backgroundColor: accentColor }}
+          >
+            ➕
+          </button>
+        )}
+
+        {/* Platform Manager Modal */}
+        <PlatformManager
+          isOpen={platformManagerOpen}
+          onClose={() => setPlatformManagerOpen(false)}
+          platforms={platforms}
+          onTogglePlatform={handleTogglePlatform}
+          isDark={isDark}
+          accentColor={accentColor}
+        />
+
+        {/* Create Post Modal */}
+        {showCreatePost && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end">
+            <div className={`w-full ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-t-3xl shadow-2xl p-6 animate-slide-up`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  Create Post
+                </h2>
+                <button
+                  onClick={() => setShowCreatePost(false)}
+                  className={`p-2 rounded-full ${isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-100'}`}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="mb-4">
+                <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'} mb-2`}>
+                  Posting to <span className="font-semibold">{activePlatform?.name}</span>
+                </p>
+                <textarea
+                  value={postContent}
+                  onChange={(e) => setPostContent(e.target.value)}
+                  placeholder={`What's on your mind for ${activePlatform?.name}?`}
+                  className={`w-full p-4 rounded-xl border ${isDark ? 'bg-gray-800 border-gray-700 text-white' : 'bg-white border-gray-300 text-gray-900'} focus:ring-2 focus:ring-purple-500 outline-none resize-none`}
+                  rows={4}
+                />
+              </div>
+
+              <div className="flex gap-2 mb-4">
+                <button className={`px-4 py-2 rounded-lg transition-colors ${isDark ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'}`}>
+                  📷 Add Media
+                </button>
+                <button className={`px-4 py-2 rounded-lg transition-colors ${isDark ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'}`}>
+                  😊 Emoji
+                </button>
+              </div>
+
+              <button
+                onClick={handleCreatePost}
+                disabled={!postContent.trim() || isPosting}
+                className="w-full py-3 rounded-xl font-semibold text-white transition-opacity disabled:opacity-50"
+                style={{ backgroundColor: accentColor }}
+              >
+                {isPosting ? 'Posting...' : 'Post'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <style>{`
+          @keyframes slideUp {
+            from {
+              transform: translateY(100%);
+              opacity: 0;
+            }
+            to {
+              transform: translateY(0);
+              opacity: 1;
+            }
+          }
+          .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+          }
+          .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+          .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+          }
+          .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+        `}</style>
+      </div>
     </div>
   );
 }
