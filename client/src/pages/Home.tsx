@@ -7,6 +7,7 @@ import { PlatformManager } from '@/components/PlatformManager';
 import { SideDrawer } from '@/components/SideDrawer';
 import { LoginScreen } from '@/components/LoginScreen';
 import { AccentColorPicker } from '@/components/AccentColorPicker';
+import { CreatePostModal } from '@/components/CreatePostModal';
 
 // Mock data for all platforms - 6 posts each
 const MOCK_FEEDS = {
@@ -1053,69 +1054,24 @@ export default function Home() {
         />
 
         {/* Create Post Modal */}
-        {showCreatePost && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end">
-            <div className={`w-full ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-t-3xl shadow-2xl p-6 animate-slide-up`}>
-              <div className="flex items-center justify-between mb-4">
-                <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                  {activePlatform?.fabText} on {activePlatform?.name}
-                </h2>
-                <button
-                  onClick={() => setShowCreatePost(false)}
-                  className={`p-2 rounded-full ${isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-100'}`}
-                >
-                  ✕
-                </button>
-              </div>
-
-              <div className="mb-4">
-                <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'} mb-2`}>
-                  Posting to <span className="font-semibold">{activePlatform?.name}</span>
-                </p>
-                <textarea
-                  value={postContent}
-                  onChange={(e) => setPostContent(e.target.value)}
-                  placeholder={`What's on your mind for ${activePlatform?.name}?`}
-                  className={`w-full p-4 rounded-xl border ${isDark ? 'bg-gray-800 border-gray-700 text-white' : 'bg-white border-gray-300 text-gray-900'} focus:ring-2 focus:ring-purple-500 outline-none resize-none`}
-                  rows={4}
-                />
-              </div>
-
-              <div className="flex gap-2 mb-4">
-                <button className={`px-4 py-2 rounded-lg transition-colors ${isDark ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'}`}>
-                  📷 Add Media
-                </button>
-                <button className={`px-4 py-2 rounded-lg transition-colors ${isDark ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'}`}>
-                  😊 Emoji
-                </button>
-              </div>
-
-              <button
-                onClick={handleCreatePost}
-                disabled={!postContent.trim() || isPosting}
-                className="w-full py-3 rounded-xl font-semibold text-white transition-opacity disabled:opacity-50"
-                style={{ backgroundColor: accentColor }}
-              >
-                {isPosting ? `${activePlatform?.fabText}ing...` : activePlatform?.fabText}
-              </button>
-            </div>
-          </div>
-        )}
+        <CreatePostModal
+          isOpen={showCreatePost}
+          onClose={() => setShowCreatePost(false)}
+          platformId={currentPlatform}
+          platformName={activePlatform?.name || 'Platform'}
+          platformColor={activePlatform?.color || accentColor}
+          isDark={isDark}
+          accentColor={accentColor}
+          onPost={async (content, option) => {
+            setIsPosting(true);
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            setPostContent('');
+            setIsPosting(false);
+            console.log(`Posted to ${activePlatform?.name} with option: ${option}`);
+          }}
+        />
 
         <style>{`
-          @keyframes slideUp {
-            from {
-              transform: translateY(100%);
-              opacity: 0;
-            }
-            to {
-              transform: translateY(0);
-              opacity: 1;
-            }
-          }
-          .animate-slide-up {
-            animation: slideUp 0.3s ease-out;
-          }
           .hide-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;

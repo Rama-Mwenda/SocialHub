@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Mail, Chrome, Facebook, Linkedin, ArrowRight, Loader } from 'lucide-react';
-import { redirectToOAuth, handleEmailAuth } from '@/lib/oauthHelpers';
 
 interface LoginScreenProps {
   isDark: boolean;
@@ -51,12 +50,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
     } else {
       setIsLoading(true);
       setError(null);
-      try {
-        redirectToOAuth(providerId as 'google' | 'meta' | 'linkedin');
-      } catch (err) {
-        setError('Failed to initiate login. Please try again.');
-        setIsLoading(false);
-      }
+      // Demo: Simulate login and redirect to home
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 800);
     }
   };
 
@@ -66,12 +63,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
 
     setIsLoading(true);
     setError(null);
-    try {
-      handleEmailAuth(email);
-    } catch (err) {
-      setError('Failed to send magic link. Please try again.');
-      setIsLoading(false);
-    }
+    // Demo: Simulate email login and redirect to home
+    setTimeout(() => {
+      window.location.href = '/';
+    }, 800);
   };
 
   const handleBackToProviders = () => {
