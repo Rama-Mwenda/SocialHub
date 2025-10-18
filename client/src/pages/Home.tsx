@@ -563,6 +563,19 @@ const ALL_PLATFORMS = [
   },
 ];
 
+// Initialize platforms from localStorage or use defaults
+function initializePlatforms() {
+  const saved = localStorage.getItem('socialhub_platforms');
+  if (saved) {
+    try {
+      return JSON.parse(saved);
+    } catch (e) {
+      return ALL_PLATFORMS;
+    }
+  }
+  return ALL_PLATFORMS;
+}
+
 export default function Home() {
   const { user, loading: authLoading, isAuthenticated, logout } = useAuth();
   const { isDark, accentColor, toggleTheme } = useTheme();
@@ -573,17 +586,19 @@ export default function Home() {
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [postContent, setPostContent] = useState('');
   const [isPosting, setIsPosting] = useState(false);
-  const [platforms, setPlatforms] = useState(ALL_PLATFORMS);
+  const [platforms, setPlatforms] = useState(() => initializePlatforms());
 
-  const activePlatforms = platforms.filter(p => p.active);
-  const activePlatform = platforms.find(p => p.id === currentPlatform);
+  const activePlatforms = platforms.filter((p: any) => p.active);
+  const activePlatform = platforms.find((p: any) => p.id === currentPlatform);
 
   const handleTogglePlatform = (platformId: string) => {
-    setPlatforms(prevPlatforms =>
-      prevPlatforms.map(p =>
+    setPlatforms((prevPlatforms: any) => {
+      const updated = prevPlatforms.map((p: any) =>
         p.id === platformId ? { ...p, active: !p.active } : p
-      )
-    );
+      );
+      localStorage.setItem('socialhub_platforms', JSON.stringify(updated));
+      return updated;
+    });
   };
 
   const handleCreatePost = async () => {
@@ -595,6 +610,7 @@ export default function Home() {
     setPostContent('');
     setShowCreatePost(false);
     setIsPosting(false);
+    console.log(`Posted to ${activePlatform?.name}`);
   };
 
   const renderContent = () => {
@@ -672,8 +688,8 @@ export default function Home() {
     }
 
     if (currentView === 'profile') {
-      const connectedPlatforms = platforms.filter(p => p.active);
-      const availablePlatforms = platforms.filter(p => !p.active);
+      const connectedPlatforms = platforms.filter((p: any) => p.active);
+      const availablePlatforms = platforms.filter((p: any) => !p.active);
 
       return (
         <div className="p-4 pb-20">
@@ -695,7 +711,7 @@ export default function Home() {
             <h3 className={`text-lg font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Connected Platforms</h3>
             <div className="space-y-2">
               {connectedPlatforms.length > 0 ? (
-                connectedPlatforms.map(platform => (
+                connectedPlatforms.map((platform: any) => (
                   <div key={platform.id} className={`p-4 rounded-xl flex items-center justify-between ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">{platform.icon}</span>
@@ -717,7 +733,7 @@ export default function Home() {
             <div>
               <h3 className={`text-lg font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Add Platforms</h3>
               <div className="space-y-2">
-                {availablePlatforms.map(platform => (
+                {availablePlatforms.map((platform: any) => (
                   <div key={platform.id} className={`p-4 rounded-xl flex items-center justify-between ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">{platform.icon}</span>
@@ -893,6 +909,11 @@ export default function Home() {
     return <LoginScreen isDark={isDark} accentColor={accentColor} />;
   }
 
+  // Auto-set home view on first login
+  if (currentView !== 'home' && !authLoading && isAuthenticated) {
+    // Home view is already default
+  }
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950 p-4">
       <div className={`w-full max-w-md h-[844px] ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-3xl shadow-2xl overflow-hidden flex flex-col relative`}>
@@ -927,7 +948,7 @@ export default function Home() {
         {/* Platform Tabs - Bottom Scrollable Bar */}
         {currentView === 'home' && activePlatforms.length > 0 && (
           <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-t ${isDark ? 'border-gray-700' : 'border-gray-200'} overflow-x-auto flex gap-2 p-2 hide-scrollbar`}>
-            {activePlatforms.map(platform => (
+            {activePlatforms.map((platform: any) => (
               <button
                 key={platform.id}
                 onClick={() => setCurrentPlatform(platform.id)}
