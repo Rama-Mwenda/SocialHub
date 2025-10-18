@@ -4,6 +4,9 @@ import { useAuth } from '@/_core/hooks/useAuth';
 import { useTheme } from '@/contexts/ThemeContext';
 import { FeedCard } from '@/components/FeedCard';
 import { PlatformManager } from '@/components/PlatformManager';
+import { SideDrawer } from '@/components/SideDrawer';
+import { LoginScreen } from '@/components/LoginScreen';
+import { AccentColorPicker } from '@/components/AccentColorPicker';
 
 // Mock data for demonstration - 6 posts per platform
 const MOCK_FEEDS = {
@@ -290,6 +293,28 @@ export default function Home() {
   };
 
   const renderContent = () => {
+    if (currentView === 'notifications') {
+      return (
+        <div className="p-6">
+          <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Notifications</h2>
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 text-center`}>
+            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>No new notifications</p>
+          </div>
+        </div>
+      );
+    }
+
+    if (currentView === 'messages') {
+      return (
+        <div className="p-6">
+          <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Messages</h2>
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 text-center`}>
+            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>No messages yet</p>
+          </div>
+        </div>
+      );
+    }
+
     if (currentView === 'profile') {
       return (
         <div className="p-6">
@@ -313,17 +338,35 @@ export default function Home() {
       return (
         <div className="p-6">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Settings</h2>
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6`}>
-            <button
-              onClick={toggleTheme}
-              className={`w-full px-4 py-3 rounded-xl font-semibold transition-colors ${
-                isDark
-                  ? 'bg-gray-700 text-white hover:bg-gray-600'
-                  : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
-              }`}
-            >
-              Toggle Theme
-            </button>
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 space-y-6`}>
+            {/* Theme Toggle */}
+            <div>
+              <label className={`block text-sm font-semibold mb-3 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                Appearance
+              </label>
+              <button
+                onClick={toggleTheme}
+                className={`w-full px-4 py-3 rounded-xl font-semibold transition-colors ${
+                  isDark
+                    ? 'bg-gray-700 text-white hover:bg-gray-600'
+                    : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+                }`}
+              >
+                {isDark ? '🌙 Dark Mode' : '☀️ Light Mode'}
+              </button>
+            </div>
+
+            {/* Accent Color Picker */}
+            <AccentColorPicker
+              currentColor={accentColor}
+              onColorChange={(color) => {
+                // Store in localStorage for persistence
+                localStorage.setItem('accentColor', color);
+                // Update context (you may need to add this to ThemeContext)
+                window.location.reload();
+              }}
+              isDark={isDark}
+            />
           </div>
         </div>
       );
@@ -407,27 +450,24 @@ export default function Home() {
   }
 
   if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-blue-600 flex items-center justify-center p-4">
-        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl w-full max-w-md p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-800 dark:text-white mb-2">SocialHub</h1>
-            <p className="text-gray-600 dark:text-gray-400">Your unified social media experience</p>
-          </div>
-          <a
-            href={`${import.meta.env.VITE_OAUTH_PORTAL_URL}?app_id=${import.meta.env.VITE_APP_ID}`}
-            className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity text-center block"
-          >
-            Login with Manus
-          </a>
-        </div>
-      </div>
-    );
+    return <LoginScreen isDark={isDark} accentColor={accentColor} />;
   }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950 p-4">
       <div className={`w-full max-w-md h-[844px] ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-3xl shadow-2xl overflow-hidden flex flex-col relative`}>
+        {/* Side Drawer */}
+        <SideDrawer
+          isOpen={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          onNavigate={setCurrentView}
+          currentView={currentView}
+          userName={user?.name || 'User'}
+          userEmail={user?.email || 'user@example.com'}
+          isDark={isDark}
+          accentColor={accentColor}
+          onLogout={logout}
+        />
         
         {/* Header */}
         <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-b ${isDark ? 'border-gray-700' : 'border-gray-200'} p-4 flex items-center justify-between`}>
