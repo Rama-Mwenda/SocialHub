@@ -672,20 +672,66 @@ export default function Home() {
     }
 
     if (currentView === 'profile') {
+      const connectedPlatforms = platforms.filter(p => p.active);
+      const availablePlatforms = platforms.filter(p => !p.active);
+
       return (
-        <div className="p-6 pb-20">
+        <div className="p-4 pb-20">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Profile</h2>
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6`}>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl" style={{ backgroundColor: accentColor }}>
+          
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 mb-6`}>
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white" style={{ backgroundColor: accentColor }}>
                 {user?.name?.charAt(0).toUpperCase()}
               </div>
               <div>
                 <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{user?.name}</h3>
-                <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{user?.email}</p>
+                <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Active on {connectedPlatforms.length} platform{connectedPlatforms.length !== 1 ? 's' : ''}</p>
               </div>
             </div>
           </div>
+
+          <div className="mb-6">
+            <h3 className={`text-lg font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Connected Platforms</h3>
+            <div className="space-y-2">
+              {connectedPlatforms.length > 0 ? (
+                connectedPlatforms.map(platform => (
+                  <div key={platform.id} className={`p-4 rounded-xl flex items-center justify-between ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{platform.icon}</span>
+                      <div>
+                        <p className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>{platform.name}</p>
+                        <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{platform.description}</p>
+                      </div>
+                    </div>
+                    <button onClick={() => handleTogglePlatform(platform.id)} className="px-3 py-1 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-80" style={{ backgroundColor: accentColor }}>Connected</button>
+                  </div>
+                ))
+              ) : (
+                <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>No platforms connected yet</p>
+              )}
+            </div>
+          </div>
+
+          {availablePlatforms.length > 0 && (
+            <div>
+              <h3 className={`text-lg font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Add Platforms</h3>
+              <div className="space-y-2">
+                {availablePlatforms.map(platform => (
+                  <div key={platform.id} className={`p-4 rounded-xl flex items-center justify-between ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{platform.icon}</span>
+                      <div>
+                        <p className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>{platform.name}</p>
+                        <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{platform.description}</p>
+                      </div>
+                    </div>
+                    <button onClick={() => handleTogglePlatform(platform.id)} className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${isDark ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}>+ Add</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       );
     }
