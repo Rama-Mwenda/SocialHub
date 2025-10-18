@@ -589,7 +589,12 @@ export default function Home() {
   const [isPosting, setIsPosting] = useState(false);
   const [platforms, setPlatforms] = useState(() => initializePlatforms());
 
-  const activePlatforms = platforms.filter((p: any) => p.active);
+  // Demo mode: Only show LinkedIn, YouTube, Instagram
+  const demoActivePlatforms = platforms.filter((p: any) => 
+    ['linkedin', 'youtube', 'instagram'].includes(p.id) && p.active
+  );
+  const activePlatforms = demoActivePlatforms.length > 0 ? demoActivePlatforms : 
+    platforms.filter((p: any) => ['linkedin', 'youtube', 'instagram'].includes(p.id));
   const activePlatform = platforms.find((p: any) => p.id === currentPlatform);
 
   const handleTogglePlatform = (platformId: string) => {
@@ -895,9 +900,12 @@ export default function Home() {
     );
   };
 
+  // Demo mode: Skip authentication, always show home screen
+  // Uncomment below to enable authentication in production
+  /*
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-600 via-pink-500 to-blue-600">
+      <div className="flex items-center justify-center min-h-screen bg-gray-900">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
           <p>Loading...</p>
@@ -909,6 +917,7 @@ export default function Home() {
   if (!isAuthenticated) {
     return <LoginScreen isDark={isDark} accentColor={accentColor} />;
   }
+  */
 
   // Auto-set home view on first login
   if (currentView !== 'home' && !authLoading && isAuthenticated) {
@@ -927,7 +936,7 @@ export default function Home() {
           userEmail={user?.email || 'user@example.com'}
           isDark={isDark}
           accentColor={accentColor}
-          onLogout={logout}
+          onLogout={() => window.location.reload()}
         />
         
         {/* Header */}
