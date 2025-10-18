@@ -6,6 +6,9 @@ interface ThemeContextType {
   theme: Theme;
   toggleTheme?: () => void;
   switchable: boolean;
+  isDark: boolean;
+  accentColor: string;
+  setAccentColor?: (color: string) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -18,8 +21,8 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({
   children,
-  defaultTheme = "light",
-  switchable = false,
+  defaultTheme = "dark",
+  switchable = true,
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (switchable) {
@@ -42,14 +45,28 @@ export function ThemeProvider({
     }
   }, [theme, switchable]);
 
+  const [accentColor, setAccentColor] = useState<string>(() => {
+    if (switchable) {
+      return localStorage.getItem("accentColor") || "#9333ea";
+    }
+    return "#9333ea";
+  });
+
   const toggleTheme = switchable
     ? () => {
         setTheme(prev => (prev === "light" ? "dark" : "light"));
       }
     : undefined;
 
+  const updateAccentColor = switchable
+    ? (color: string) => {
+        setAccentColor(color);
+        localStorage.setItem("accentColor", color);
+      }
+    : undefined;
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, switchable }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, switchable, isDark: theme === "dark", accentColor, setAccentColor: updateAccentColor }}>
       {children}
     </ThemeContext.Provider>
   );

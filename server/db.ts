@@ -1,6 +1,18 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  platforms,
+  userPlatforms,
+  feedItems,
+  notifications,
+  messages,
+  InsertFeedItem,
+  InsertNotification,
+  InsertMessage,
+  InsertUserPlatform
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -85,4 +97,157 @@ export async function getUser(id: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function updateUserSettings(userId: string, settings: { accentColor?: string; isDarkMode?: boolean }) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update user settings: database not available");
+    return;
+  }
+
+  const updateSet: Record<string, unknown> = {};
+  if (settings.accentColor !== undefined) updateSet.accentColor = settings.accentColor;
+  if (settings.isDarkMode !== undefined) updateSet.isDarkMode = settings.isDarkMode;
+
+  if (Object.keys(updateSet).length === 0) return;
+
+  await db.update(users).set(updateSet).where(eq(users.id, userId));
+}
+
+/**
+ * Platform Management
+ */
+export async function getAllPlatforms() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(platforms);
+}
+
+export async function getUserPlatforms(userId: string) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(userPlatforms).where(eq(userPlatforms.userId, userId));
+}
+
+export async function toggleUserPlatform(userId: string, platformId: string, isActive: boolean) {
+  const db = await getDb();
+  if (!db) return;
+
+  const existing = await db
+    .select()
+    .from(userPlatforms)
+    .where(and(eq(userPlatforms.userId, userId), eq(userPlatforms.platformId, platformId)))
+    .limit(1);
+
+  if (existing.length > 0) {
+    await db
+      .update(userPlatforms)
+      .set({ isActive })
+      .where(and(eq(userPlatforms.userId, userId), eq(userPlatforms.platformId, platformId)));
+  } else {
+    const id = `up_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    await db.insert(userPlatforms).values({
+      id,
+      userId,
+      platformId,
+      isActive,
+    } as InsertUserPlatform);
+  }
+}
+
+/**
+ * Feed Management
+ */
+export async function getUserFeedItems(userId: string, platformId?: string, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const conditions = [eq(feedItems.userId, userId)];
+  if (platformId) {
+    conditions.push(eq(feedItems.platformId, platformId));
+  }
+
+  return db
+    .select()
+    .from(feedItems)
+    .where(and(...conditions))
+    .orderBy(feedItems.createdAt)
+    .limit(limit);
+}
+
+export async function createFeedItem(item: InsertFeedItem) {
+  const db = await getDb();
+  if (!db) return;
+
+  const id = `fi_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  await db.insert(feedItems).values({
+    ...item,
+    id,
+  });
+}
+
+/**
+ * Notifications
+ */
+export async function getUserNotifications(userId: string, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(notifications)
+    .where(eq(notifications.userId, userId))
+    .orderBy(notifications.createdAt)
+    .limit(limit);
+}
+
+export async function markNotificationAsRead(notificationId: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db.update(notifications).set({ isRead: true }).where(eq(notifications.id, notificationId));
+}
+
+export async function createNotification(notification: InsertNotification) {
+  const db = await getDb();
+  if (!db) return;
+
+  const id = `notif_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  await db.insert(notifications).values({
+    ...notification,
+    id,
+  });
+}
+
+/**
+ * Messages
+ */
+export async function getUserMessages(userId: string, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(messages)
+    .where(eq(messages.userId, userId))
+    .orderBy(messages.createdAt)
+    .limit(limit);
+}
+
+export async function markMessageAsRead(messageId: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db.update(messages).set({ isUnread: false }).where(eq(messages.id, messageId));
+}
+
+export async function createMessage(message: InsertMessage) {
+  const db = await getDb();
+  if (!db) return;
+
+  const id = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  await db.insert(messages).values({
+    ...message,
+    id,
+  });
+}
+
