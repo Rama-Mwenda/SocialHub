@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Chrome, Facebook, Linkedin, ArrowRight } from 'lucide-react';
+import { Mail, Chrome, Facebook, Linkedin, ArrowRight, Loader } from 'lucide-react';
+import { redirectToOAuth, handleEmailAuth } from '@/lib/oauthHelpers';
 
 interface LoginScreenProps {
   isDark: boolean;
@@ -10,6 +11,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const providers = [
     {
@@ -45,13 +47,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
   const handleProviderClick = (providerId: string) => {
     if (providerId === 'email') {
       setSelectedProvider('email');
+      setError(null);
     } else {
       setIsLoading(true);
-      // Simulate OAuth redirect
-      setTimeout(() => {
-        console.log(`Redirecting to ${providerId} OAuth...`);
+      setError(null);
+      try {
+        redirectToOAuth(providerId as 'google' | 'meta' | 'linkedin');
+      } catch (err) {
+        setError('Failed to initiate login. Please try again.');
         setIsLoading(false);
-      }, 1500);
+      }
     }
   };
 
@@ -60,18 +65,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
     if (!email.trim()) return;
 
     setIsLoading(true);
-    // Simulate email sign in
-    setTimeout(() => {
-      console.log(`Signing in with email: ${email}`);
+    setError(null);
+    try {
+      handleEmailAuth(email);
+    } catch (err) {
+      setError('Failed to send magic link. Please try again.');
       setIsLoading(false);
-      setEmail('');
-      setSelectedProvider(null);
-    }, 1500);
+    }
   };
 
   const handleBackToProviders = () => {
     setSelectedProvider(null);
     setEmail('');
+    setError(null);
   };
 
   return (
@@ -93,6 +99,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
           </p>
         </div>
 
+        {/* Error Message */}
+        {error && (
+          <div className={`mb-6 p-4 rounded-lg ${isDark ? 'bg-red-900/20 border border-red-800' : 'bg-red-50 border border-red-200'}`}>
+            <p className={`text-sm font-semibold ${isDark ? 'text-red-400' : 'text-red-700'}`}>
+              {error}
+            </p>
+          </div>
+        )}
+
         {/* Provider Selection or Email Form */}
         {selectedProvider === null ? (
           <div className="space-y-4">
@@ -102,6 +117,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
 
             {providers.map((provider) => {
               const Icon = provider.icon;
+              const isProviderLoading = isLoading && selectedProvider === provider.id;
               return (
                 <button
                   key={provider.id}
@@ -118,7 +134,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
                       className="w-10 h-10 rounded-lg flex items-center justify-center text-white"
                       style={{ backgroundColor: provider.color }}
                     >
-                      <Icon className="w-5 h-5" />
+                      {isProviderLoading ? (
+                        <Loader className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <Icon className="w-5 h-5" />
+                      )}
                     </div>
                     <div className="flex-1 text-left">
                       <p className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
@@ -128,7 +148,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
                         {provider.description}
                       </p>
                     </div>
-                    <ArrowRight className={`w-5 h-5 ${isDark ? 'text-gray-500' : 'text-gray-400'}`} />
+                    {isProviderLoading ? (
+                      <Loader className={`w-5 h-5 animate-spin ${isDark ? 'text-gray-400' : 'text-gray-600'}`} />
+                    ) : (
+                      <ArrowRight className={`w-5 h-5 ${isDark ? 'text-gray-500' : 'text-gray-400'}`} />
+                    )}
                   </div>
                 </button>
               );
@@ -181,13 +205,22 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ isDark, accentColor })
                 />
               </div>
 
+              {error && (
+                <div className={`p-3 rounded-lg ${isDark ? 'bg-red-900/20 border border-red-800' : 'bg-red-50 border border-red-200'}`}>
+                  <p className={`text-xs font-semibold ${isDark ? 'text-red-400' : 'text-red-700'}`}>
+                    {error}
+                  </p>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={!email.trim() || isLoading}
-                className="w-full py-3 rounded-xl font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg"
+                className="w-full py-3 rounded-xl font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg flex items-center justify-center gap-2"
                 style={{ backgroundColor: accentColor }}
               >
-                {isLoading ? 'Signing in...' : 'Continue with Email'}
+                {isLoading && <Loader className="w-4 h-4 animate-spin" />}
+                {isLoading ? 'Sending...' : 'Continue with Email'}
               </button>
             </form>
 
