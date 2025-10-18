@@ -8,7 +8,7 @@ import { SideDrawer } from '@/components/SideDrawer';
 import { LoginScreen } from '@/components/LoginScreen';
 import { AccentColorPicker } from '@/components/AccentColorPicker';
 
-// Mock data for demonstration - 6 posts per platform
+// Mock data for all platforms - 6 posts each
 const MOCK_FEEDS = {
   linkedin: [
     {
@@ -196,7 +196,315 @@ const MOCK_FEEDS = {
       timestamp: '3d ago'
     },
   ],
+  facebook: [
+    {
+      id: 1,
+      author: 'John Wilson',
+      authorTitle: 'Community Manager',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=John',
+      content: 'Great news! Our community just hit 100K members! 🎉 Thanks to everyone for being part of this amazing journey.',
+      image: 'https://picsum.photos/500/300?random=19',
+      likes: 1234,
+      comments: 156,
+      timestamp: '6h ago',
+    },
+    {
+      id: 2,
+      author: 'Lisa Anderson',
+      authorTitle: 'Event Organizer',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa',
+      content: 'Excited to announce our upcoming webinar series! Join us for expert talks on digital transformation.',
+      image: 'https://picsum.photos/500/300?random=20',
+      likes: 567,
+      comments: 89,
+      timestamp: '12h ago',
+    },
+    {
+      id: 3,
+      author: 'Mike Chen',
+      authorTitle: 'Content Creator',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike',
+      content: 'New blog post live! "10 Tips for Remote Work Success" - Check it out and share your thoughts!',
+      image: 'https://picsum.photos/500/300?random=21',
+      likes: 892,
+      comments: 124,
+      timestamp: '1d ago',
+    },
+    {
+      id: 4,
+      author: 'Rachel Green',
+      authorTitle: 'Brand Ambassador',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Rachel',
+      content: 'Loving the new product launch! Can\'t wait to share it with everyone. #NewProduct #Innovation',
+      image: 'https://picsum.photos/500/300?random=22',
+      likes: 445,
+      comments: 56,
+      timestamp: '2d ago',
+    },
+    {
+      id: 5,
+      author: 'Tom Bradley',
+      authorTitle: 'Marketing Lead',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Tom',
+      content: 'Our Q3 campaign results are in! Exceeded targets by 25%. Huge thanks to the entire team!',
+      image: 'https://picsum.photos/500/300?random=23',
+      likes: 678,
+      comments: 92,
+      timestamp: '3d ago',
+    },
+    {
+      id: 6,
+      author: 'Sophie Turner',
+      authorTitle: 'Creative Director',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sophie',
+      content: 'Behind the scenes look at our creative process. Swipe to see the magic happen! ✨',
+      image: 'https://picsum.photos/500/300?random=24',
+      likes: 1203,
+      comments: 156,
+      timestamp: '4d ago',
+    },
+  ],
+  twitter: [
+    {
+      id: 1,
+      author: 'Tech News Daily',
+      authorTitle: '@technewsdaily',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=TechNews',
+      content: 'Breaking: New AI breakthrough announced today. This could change everything we know about machine learning. 🚀',
+      image: 'https://picsum.photos/500/300?random=25',
+      likes: 5234,
+      comments: 892,
+      timestamp: '2h ago',
+    },
+    {
+      id: 2,
+      author: 'Dev Tips',
+      authorTitle: '@devtips',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=DevTips',
+      content: 'Pro tip: Use CSS Grid for complex layouts. It\'s more powerful than you think! 💡',
+      image: 'https://picsum.photos/500/300?random=26',
+      likes: 3456,
+      comments: 567,
+      timestamp: '4h ago',
+    },
+    {
+      id: 3,
+      author: 'Startup Insider',
+      authorTitle: '@startupinsider',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Startup',
+      content: 'Funding round closed! Series B raised $50M for innovative fintech startup. Congratulations! 🎉',
+      image: 'https://picsum.photos/500/300?random=27',
+      likes: 2345,
+      comments: 456,
+      timestamp: '8h ago',
+    },
+    {
+      id: 4,
+      author: 'Design Weekly',
+      authorTitle: '@designweekly',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Design',
+      content: 'The best design systems of 2024. Which one is your favorite? 🎨',
+      image: 'https://picsum.photos/500/300?random=28',
+      likes: 1876,
+      comments: 234,
+      timestamp: '1d ago',
+    },
+    {
+      id: 5,
+      author: 'Web Dev Magazine',
+      authorTitle: '@webdevmag',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=WebDev',
+      content: 'React 19 is out! Check out the new features and improvements. Full article in our latest issue.',
+      image: 'https://picsum.photos/500/300?random=29',
+      likes: 4567,
+      comments: 789,
+      timestamp: '2d ago',
+    },
+    {
+      id: 6,
+      author: 'Code Quality',
+      authorTitle: '@codequality',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Quality',
+      content: 'Testing best practices: Unit tests, integration tests, and E2E tests explained. Read our guide! 🧪',
+      image: 'https://picsum.photos/500/300?random=30',
+      likes: 2890,
+      comments: 345,
+      timestamp: '3d ago',
+    },
+  ],
+  tiktok: [
+    {
+      id: 1,
+      author: 'Alex Creator',
+      authorTitle: '@alexcreator',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
+      content: 'POV: You just discovered this productivity hack 🤯',
+      image: 'https://picsum.photos/500/300?random=31',
+      likes: 234567,
+      comments: 12345,
+      timestamp: '4h ago',
+    },
+    {
+      id: 2,
+      author: 'Dance Moves',
+      authorTitle: '@dancemoves',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Dance',
+      content: 'New choreography drop! 💃 Who can nail this? #DanceChallenge',
+      image: 'https://picsum.photos/500/300?random=32',
+      likes: 567890,
+      comments: 45678,
+      timestamp: '6h ago',
+    },
+    {
+      id: 3,
+      author: 'Cooking with Love',
+      authorTitle: '@cookingwithlove',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Cooking',
+      content: 'This 5-minute recipe will blow your mind! 🍳✨',
+      image: 'https://picsum.photos/500/300?random=33',
+      likes: 345678,
+      comments: 23456,
+      timestamp: '12h ago',
+    },
+    {
+      id: 4,
+      author: 'Tech Hacks',
+      authorTitle: '@techhacks',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=TechHacks',
+      content: 'iPhone trick nobody knows about 📱 #TechTips',
+      image: 'https://picsum.photos/500/300?random=34',
+      likes: 678901,
+      comments: 56789,
+      timestamp: '1d ago',
+    },
+    {
+      id: 5,
+      author: 'Fitness Guru',
+      authorTitle: '@fitnessguru',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Fitness',
+      content: '30-day transformation challenge! Who\'s in? 💪 #FitnessTok',
+      image: 'https://picsum.photos/500/300?random=35',
+      likes: 456789,
+      comments: 34567,
+      timestamp: '2d ago',
+    },
+    {
+      id: 6,
+      author: 'Comedy Central',
+      authorTitle: '@comedycentral',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Comedy',
+      content: 'When you try to be productive on Monday 😂 #Relatable',
+      image: 'https://picsum.photos/500/300?random=36',
+      likes: 789012,
+      comments: 67890,
+      timestamp: '3d ago',
+    },
+  ],
 };
+
+// Mock notifications
+const MOCK_NOTIFICATIONS = [
+  {
+    id: 1,
+    type: 'like',
+    message: 'Sarah Chen liked your post',
+    timestamp: '2h ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+    read: false,
+  },
+  {
+    id: 2,
+    type: 'comment',
+    message: 'Marcus Johnson commented on your post',
+    timestamp: '4h ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus',
+    read: false,
+  },
+  {
+    id: 3,
+    type: 'follow',
+    message: 'Dr. Emily Rodriguez started following you',
+    timestamp: '6h ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emily',
+    read: true,
+  },
+  {
+    id: 4,
+    type: 'share',
+    message: 'Alex Thompson shared your post',
+    timestamp: '1d ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
+    read: true,
+  },
+  {
+    id: 5,
+    type: 'mention',
+    message: 'Jennifer Lee mentioned you in a comment',
+    timestamp: '2d ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer',
+    read: true,
+  },
+  {
+    id: 6,
+    type: 'like',
+    message: 'David Park liked your post',
+    timestamp: '3d ago',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=David',
+    read: true,
+  },
+];
+
+// Mock messages
+const MOCK_MESSAGES = [
+  {
+    id: 1,
+    name: 'Sarah Chen',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+    lastMessage: 'That sounds great! Let\'s schedule a call.',
+    timestamp: '2h ago',
+    unread: true,
+  },
+  {
+    id: 2,
+    name: 'Marcus Johnson',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus',
+    lastMessage: 'Thanks for the feedback on the proposal',
+    timestamp: '4h ago',
+    unread: true,
+  },
+  {
+    id: 3,
+    name: 'Dr. Emily Rodriguez',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emily',
+    lastMessage: 'Looking forward to our collaboration',
+    timestamp: '1d ago',
+    unread: false,
+  },
+  {
+    id: 4,
+    name: 'Alex Thompson',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
+    lastMessage: 'Can you review the design mockups?',
+    timestamp: '2d ago',
+    unread: false,
+  },
+  {
+    id: 5,
+    name: 'Jennifer Lee',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer',
+    lastMessage: 'The campaign results exceeded expectations',
+    timestamp: '3d ago',
+    unread: false,
+  },
+  {
+    id: 6,
+    name: 'David Park',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=David',
+    lastMessage: 'Merged the PR, great work!',
+    timestamp: '4d ago',
+    unread: false,
+  },
+];
 
 const ALL_PLATFORMS = [
   {
@@ -206,6 +514,7 @@ const ALL_PLATFORMS = [
     color: '#0A66C2',
     description: 'Professional network',
     active: true,
+    fabText: 'Post',
   },
   {
     id: 'youtube',
@@ -214,6 +523,7 @@ const ALL_PLATFORMS = [
     color: '#FF0000',
     description: 'Video platform',
     active: true,
+    fabText: 'Upload',
   },
   {
     id: 'instagram',
@@ -222,6 +532,7 @@ const ALL_PLATFORMS = [
     color: '#E4405F',
     description: 'Photo sharing',
     active: true,
+    fabText: 'Share',
   },
   {
     id: 'facebook',
@@ -230,6 +541,7 @@ const ALL_PLATFORMS = [
     color: '#1877F2',
     description: 'Social network',
     active: false,
+    fabText: 'Post',
   },
   {
     id: 'twitter',
@@ -238,6 +550,7 @@ const ALL_PLATFORMS = [
     color: '#000000',
     description: 'Microblogging',
     active: false,
+    fabText: 'Tweet',
   },
   {
     id: 'tiktok',
@@ -246,14 +559,7 @@ const ALL_PLATFORMS = [
     color: '#000000',
     description: 'Short videos',
     active: false,
-  },
-  {
-    id: 'discord',
-    name: 'Discord',
-    icon: '💬',
-    color: '#5865F2',
-    description: 'Chat communities',
-    active: false,
+    fabText: 'Create',
   },
 ];
 
@@ -284,7 +590,6 @@ export default function Home() {
     if (!postContent.trim()) return;
     
     setIsPosting(true);
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     setPostContent('');
@@ -295,10 +600,34 @@ export default function Home() {
   const renderContent = () => {
     if (currentView === 'notifications') {
       return (
-        <div className="p-6">
+        <div className="p-4 pb-20">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Notifications</h2>
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 text-center`}>
-            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>No new notifications</p>
+          <div className="space-y-3">
+            {MOCK_NOTIFICATIONS.map(notif => (
+              <div
+                key={notif.id}
+                className={`p-4 rounded-xl ${
+                  notif.read
+                    ? isDark ? 'bg-gray-800' : 'bg-gray-50'
+                    : isDark ? 'bg-gray-700' : 'bg-blue-50'
+                } cursor-pointer hover:shadow-md transition-shadow`}
+              >
+                <div className="flex items-start gap-3">
+                  <img src={notif.avatar} alt={notif.message} className="w-10 h-10 rounded-full" />
+                  <div className="flex-1">
+                    <p className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                      {notif.message}
+                    </p>
+                    <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                      {notif.timestamp}
+                    </p>
+                  </div>
+                  {!notif.read && (
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: accentColor }} />
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       );
@@ -306,10 +635,37 @@ export default function Home() {
 
     if (currentView === 'messages') {
       return (
-        <div className="p-6">
+        <div className="p-4 pb-20">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Messages</h2>
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 text-center`}>
-            <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>No messages yet</p>
+          <div className="space-y-3">
+            {MOCK_MESSAGES.map(msg => (
+              <div
+                key={msg.id}
+                className={`p-4 rounded-xl ${isDark ? 'bg-gray-800' : 'bg-white'} cursor-pointer hover:shadow-md transition-shadow border ${
+                  isDark ? 'border-gray-700' : 'border-gray-200'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <img src={msg.avatar} alt={msg.name} className="w-10 h-10 rounded-full" />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                        {msg.name}
+                      </p>
+                      <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                        {msg.timestamp}
+                      </p>
+                    </div>
+                    <p className={`text-sm truncate ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                      {msg.lastMessage}
+                    </p>
+                  </div>
+                  {msg.unread && (
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: accentColor }} />
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       );
@@ -317,7 +673,7 @@ export default function Home() {
 
     if (currentView === 'profile') {
       return (
-        <div className="p-6">
+        <div className="p-6 pb-20">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Profile</h2>
           <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6`}>
             <div className="flex items-center gap-4 mb-6">
@@ -336,10 +692,9 @@ export default function Home() {
 
     if (currentView === 'settings') {
       return (
-        <div className="p-6">
+        <div className="p-6 pb-20">
           <h2 className={`text-2xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>Settings</h2>
           <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} rounded-2xl shadow-md p-6 space-y-6`}>
-            {/* Theme Toggle */}
             <div>
               <label className={`block text-sm font-semibold mb-3 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 Appearance
@@ -356,13 +711,10 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Accent Color Picker */}
             <AccentColorPicker
               currentColor={accentColor}
               onColorChange={(color) => {
-                // Store in localStorage for persistence
                 localStorage.setItem('accentColor', color);
-                // Update context (you may need to add this to ThemeContext)
                 window.location.reload();
               }}
               isDark={isDark}
@@ -374,7 +726,7 @@ export default function Home() {
 
     // Home view - show feeds
     return (
-      <div className="space-y-4 p-4 pb-20">
+      <div className="space-y-4 p-4 pb-32">
         {currentPlatform === 'linkedin' && MOCK_FEEDS.linkedin.map(post => (
           <FeedCard
             key={post.id}
@@ -434,6 +786,48 @@ export default function Home() {
             ))}
           </div>
         )}
+        {currentPlatform === 'facebook' && MOCK_FEEDS.facebook.map(post => (
+          <FeedCard
+            key={post.id}
+            author={post.author}
+            authorTitle={post.authorTitle}
+            avatar={post.avatar}
+            content={post.content}
+            image={post.image}
+            likes={post.likes}
+            comments={post.comments}
+            timestamp={post.timestamp}
+            isDark={isDark}
+          />
+        ))}
+        {currentPlatform === 'twitter' && MOCK_FEEDS.twitter.map(post => (
+          <FeedCard
+            key={post.id}
+            author={post.author}
+            authorTitle={post.authorTitle}
+            avatar={post.avatar}
+            content={post.content}
+            image={post.image}
+            likes={post.likes}
+            comments={post.comments}
+            timestamp={post.timestamp}
+            isDark={isDark}
+          />
+        ))}
+        {currentPlatform === 'tiktok' && MOCK_FEEDS.tiktok.map(post => (
+          <FeedCard
+            key={post.id}
+            author={post.author}
+            authorTitle={post.authorTitle}
+            avatar={post.avatar}
+            content={post.content}
+            image={post.image}
+            likes={post.likes}
+            comments={post.comments}
+            timestamp={post.timestamp}
+            isDark={isDark}
+          />
+        ))}
       </div>
     );
   };
@@ -456,7 +850,6 @@ export default function Home() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-950 p-4">
       <div className={`w-full max-w-md h-[844px] ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-3xl shadow-2xl overflow-hidden flex flex-col relative`}>
-        {/* Side Drawer */}
         <SideDrawer
           isOpen={drawerOpen}
           onClose={() => setDrawerOpen(false)}
@@ -480,14 +873,19 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Platform Tabs */}
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto scrollbar-hide">
+          {renderContent()}
+        </div>
+
+        {/* Platform Tabs - Bottom Scrollable Bar */}
         {currentView === 'home' && activePlatforms.length > 0 && (
-          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-b ${isDark ? 'border-gray-700' : 'border-gray-200'} overflow-x-auto flex gap-2 p-2 hide-scrollbar`}>
+          <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-t ${isDark ? 'border-gray-700' : 'border-gray-200'} overflow-x-auto flex gap-2 p-2 hide-scrollbar`}>
             {activePlatforms.map(platform => (
               <button
                 key={platform.id}
                 onClick={() => setCurrentPlatform(platform.id)}
-                className={`px-4 py-2 rounded-lg whitespace-nowrap transition-colors ${
+                className={`px-4 py-2 rounded-lg whitespace-nowrap transition-colors text-sm ${
                   currentPlatform === platform.id
                     ? 'text-white'
                     : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
@@ -499,11 +897,6 @@ export default function Home() {
             ))}
           </div>
         )}
-
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto scrollbar-hide">
-          {renderContent()}
-        </div>
 
         {/* Bottom Navigation */}
         <div className={`${isDark ? 'bg-gray-800' : 'bg-white'} border-t ${isDark ? 'border-gray-700' : 'border-gray-200'} p-4 flex gap-4`}>
@@ -517,6 +910,34 @@ export default function Home() {
             style={currentView === 'home' ? { backgroundColor: accentColor } : {}}
           >
             🏠
+          </button>
+          <button
+            onClick={() => setCurrentView('notifications')}
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm relative ${
+              currentView === 'notifications'
+                ? 'text-white'
+                : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
+            }`}
+            style={currentView === 'notifications' ? { backgroundColor: accentColor } : {}}
+          >
+            🔔
+            {MOCK_NOTIFICATIONS.some(n => !n.read) && (
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full" style={{ backgroundColor: accentColor }} />
+            )}
+          </button>
+          <button
+            onClick={() => setCurrentView('messages')}
+            className={`flex-1 py-2 rounded-lg transition-colors text-sm relative ${
+              currentView === 'messages'
+                ? 'text-white'
+                : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'
+            }`}
+            style={currentView === 'messages' ? { backgroundColor: accentColor } : {}}
+          >
+            💬
+            {MOCK_MESSAGES.some(m => m.unread) && (
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full" style={{ backgroundColor: accentColor }} />
+            )}
           </button>
           <button
             onClick={() => setCurrentView('profile')}
@@ -540,20 +961,15 @@ export default function Home() {
           >
             ⚙️
           </button>
-          <button
-            onClick={logout}
-            className={`flex-1 py-2 rounded-lg transition-colors text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20`}
-          >
-            🚪
-          </button>
         </div>
 
-        {/* Floating Action Button */}
+        {/* Floating Action Button - Platform Specific */}
         {currentView === 'home' && (
           <button
             onClick={() => setShowCreatePost(true)}
             className="absolute bottom-24 right-4 w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-110 active:scale-95 flex items-center justify-center text-white text-2xl z-30"
             style={{ backgroundColor: accentColor }}
+            title={`${activePlatform?.fabText} on ${activePlatform?.name}`}
           >
             ➕
           </button>
@@ -575,7 +991,7 @@ export default function Home() {
             <div className={`w-full ${isDark ? 'bg-gray-900' : 'bg-white'} rounded-t-3xl shadow-2xl p-6 animate-slide-up`}>
               <div className="flex items-center justify-between mb-4">
                 <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                  Create Post
+                  {activePlatform?.fabText} on {activePlatform?.name}
                 </h2>
                 <button
                   onClick={() => setShowCreatePost(false)}
@@ -613,7 +1029,7 @@ export default function Home() {
                 className="w-full py-3 rounded-xl font-semibold text-white transition-opacity disabled:opacity-50"
                 style={{ backgroundColor: accentColor }}
               >
-                {isPosting ? 'Posting...' : 'Post'}
+                {isPosting ? `${activePlatform?.fabText}ing...` : activePlatform?.fabText}
               </button>
             </div>
           </div>
